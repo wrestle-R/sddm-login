@@ -1,10 +1,10 @@
 {
   "repository": "https://github.com/wrestle-R/Linux",
-  "commit": "eded78f198cef3a59c0299402354da611c1678a1",
+  "commit": "cacdc193e2d4e265b5ce0b4c6d2b36f3fa84ca86",
   "path": "End-4/slumber/",
-  "snapshot": "Shared landscape greeter with optional fingerprint and password sign-in.",
+  "snapshot": "Password-only SDDM, automatic lock fingerprint retries and concurrent sudo authentication.",
   "sha256": {
-    "theme/Main.qml": "7e9f94b1da71ab8a7786397fcae07ad5253f6a072a02211d3c90fcf627fe7896",
+    "theme/Main.qml": "7d0bc6ef475472cf36d23cb2434aa168576b77ad0e39daaee0c56c5b6d3357d5",
     "theme/metadata.desktop": "393c17da287b6f440a14bf9b12783fa6929a676072ebad3070bec25c2f116f5a",
     "theme/theme.conf": "e0f4d286ed9d441ca28f540093895b0fd3d5234a94c6b00644f2f61034ed5ee1",
     "theme_tools.py": "3948d36705771052f6d1811f5a93f63da7bdd17a378458705fb6bfeb9df01841"

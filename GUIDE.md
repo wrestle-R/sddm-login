@@ -21,7 +21,7 @@ Preparation copies the selected wallpaper and validates the complete theme in SD
 
 The wallpaper is static and sharp, with no shader or animation dependency. Password submission starts immediately, independent of animation. Failure clears and masks the password and restores focus. Text messages stay plain text. Missing background images retain a dark background with usable controls.
 
-The optional **Use fingerprint** button is enabled by the Slumber fingerprint installer once `fprintd` is installed and an enrolled finger has been verified. Password sign-in is available immediately. A failed scan returns you to the password field. [Slumber setup and recovery](https://github.com/wrestle-R/slumber/blob/main/source/README.md#optional-fingerprint-sign-in)
+SDDM is password-only. Fingerprint scanning belongs to the in-session lockscreen and optional terminal sudo integration. The Slumber fingerprint installer removes the previous SDDM fingerprint configuration on upgrade. [Slumber setup and recovery](https://github.com/wrestle-R/slumber/blob/main/source/README.md#optional-fingerprint-sign-in)
 
 ## Install and recover
 
