@@ -25,7 +25,12 @@ Rectangle {
     readonly property int fieldInset: 15
     readonly property int fieldFontSize: 20
     readonly property real fit: Math.min(width / 1600, height / 1000)
-    Timer { interval: 1000; running: true; repeat: true; onTriggered: root.now = new Date() }
+    Timer {
+        interval: Math.max(100, 60000 - root.now.getSeconds() * 1000 - root.now.getMilliseconds())
+        running: true
+        repeat: true
+        onTriggered: root.now = new Date()
+    }
 
     function login() {
         if (submitting) return;
@@ -52,23 +57,43 @@ Rectangle {
         transformOrigin: Item.Center
         Canvas {
             id: clockFace
-            x: 945; y: 165; width: 565; height: 115
+            anchors.right: auth.right
+            y: 165; width: auth.width; height: 126
             property string timeText: Qt.formatDateTime(root.now, "hhmm")
             onTimeTextChanged: requestPaint()
             Connections { target: root; function onClockInkChanged() { clockFace.requestPaint(); } }
             onPaint: {
-                const c=getContext("2d"); c.reset(); c.fillStyle=root.clockInk;
-                const maps=["111101101101111","010110010010111","111001111100111","111001111001111","101101111001001","111100111001111","111100111101111","111001001001001","111101111101111","111101111001111"];
-                const unit=height/5;
-                for(let n=0;n<4;n++) {
-                    const digit=Number(timeText[n]); const x=n*width/4;
-                    if(digit===1) { c.fillRect(x+unit,0,unit,unit*4); c.fillRect(x,unit*4,unit*3,unit); c.fillRect(x,0,unit,unit); }
-                    else if(digit===4) { c.fillRect(x,0,unit,unit*2); c.fillRect(x,unit*2,unit*3,unit); c.fillRect(x+unit*2,0,unit,unit*5); }
-                    else { const map=maps[digit]; for(let i=0;i<15;i++) if(map[i]==="1") c.fillRect(x+(i%3)*unit,Math.floor(i/3)*unit,unit,unit); }
+                const c = getContext("2d");
+                c.reset();
+                c.fillStyle = root.clockInk;
+                const digits = ["111101101101111", "010110010010111", "111001111100111",
+                                "111001111001111", "101101111001001", "111100111001111",
+                                "111100111101111", "111001001001001", "111101111101111", "111101111001111"];
+                const unit = height / 5;
+                // Two tight pairs, separated by the same two dots at every minute.
+                const origins = [0, 3 * unit + 16, width - 6 * unit - 16, width - 3 * unit];
+                for (let n = 0; n < 4; ++n) {
+                    const map = digits[Number(timeText[n])];
+                    for (let i = 0; i < 15; ++i) {
+                        if (map[i] === "1")
+                            c.fillRect(origins[n] + i % 3 * unit, Math.floor(i / 3) * unit, unit + 0.4, unit + 0.4);
+                    }
+                }
+                for (const y of [1.5, 3.5]) {
+                    c.beginPath();
+                    c.arc(width / 2, y * unit, unit * 0.35, 0, 2 * Math.PI);
+                    c.fill();
                 }
             }
         }
-        Text { x: 945; y: 310; width: 540; text: Qt.formatDateTime(root.now,"dddd, d MMMM"); color: root.clockInk; font.family: "Noto Sans"; font.pixelSize: 27; horizontalAlignment: Text.AlignRight }
+        Text {
+            anchors.right: auth.right
+            anchors.top: clockFace.bottom
+            anchors.topMargin: 22
+            text: Qt.formatDateTime(root.now, "dddd, d MMMM")
+            color: root.clockInk
+            font.family: "Noto Sans"; font.pixelSize: 25; font.weight: Font.Medium
+        }
         Item {
             id: auth
             objectName: "authControls"
