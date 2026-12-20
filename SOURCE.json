@@ -4,9 +4,12 @@
   "path": "End-4/slumber/",
   "snapshot": "Password-only SDDM, automatic lock fingerprint retries and concurrent sudo authentication.",
   "sha256": {
-    "theme/Main.qml": "7d0bc6ef475472cf36d23cb2434aa168576b77ad0e39daaee0c56c5b6d3357d5",
+    "theme/Main.qml": "bfa263b4e8875b2b60a4a13122ef854c55bf6eca5ff8311e2abd025e8dbd3da9",
     "theme/metadata.desktop": "393c17da287b6f440a14bf9b12783fa6929a676072ebad3070bec25c2f116f5a",
     "theme/theme.conf": "e0f4d286ed9d441ca28f540093895b0fd3d5234a94c6b00644f2f61034ed5ee1",
     "theme_tools.py": "3948d36705771052f6d1811f5a93f63da7bdd17a378458705fb6bfeb9df01841"
-  }
+  },
+  "localChanges": [
+    "theme/Main.qml"
+  ]
 }
