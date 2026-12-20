@@ -270,7 +270,7 @@ Rectangle {
         }
         background: Rectangle { radius: height / 2; color: control.hovered ? "#d13c5367" : "#99102437"; border.width: 1; border.color: control.activeFocus ? root.ink : "#708a8b88"; Behavior on color { ColorAnimation { duration: 160 } } }
     }
-    component Underline: Rectangle {
+    component FieldSurface: Rectangle {
         id: surface
         property bool focused: false
         property color lineColor: root.ink
