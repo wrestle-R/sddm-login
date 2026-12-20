@@ -20,9 +20,9 @@ Rectangle {
     readonly property color clockInk: wallpaper.status === Image.Ready ? "#183247" : ink
     readonly property color muted: "#c9cdd0"
     readonly property int rowWidth: 460
-    readonly property int rowHeight: 58
-    readonly property int rowGap: 22
-    readonly property int fieldInset: 15
+    readonly property int rowHeight: 64
+    readonly property int rowGap: 14
+    readonly property int fieldInset: 20
     readonly property int fieldFontSize: 20
     readonly property real fit: Math.min(width / 1600, height / 1000)
     Timer {
@@ -97,7 +97,7 @@ Rectangle {
         Item {
             id: auth
             objectName: "authControls"
-            x: 1025; y: 560; width: root.rowWidth
+            x: 1025; y: 528; width: root.rowWidth
             height: message.y + message.height
             TextField {
                 id: username
@@ -114,12 +114,7 @@ Rectangle {
                 verticalAlignment: Text.AlignVCenter
                 leftPadding: root.fieldInset; rightPadding: root.fieldInset
                 enabled: !root.submitting
-                background: Rectangle {
-                    radius: 16
-                    color: username.activeFocus ? "#99142334" : "#69142334"
-                    border.width: username.activeFocus ? 2 : 1
-                    border.color: username.activeFocus ? root.ink : "#a8f8ead7"
-                }
+                background: FieldSurface { focused: username.activeFocus }
                 onAccepted: password.forceActiveFocus()
                 Accessible.name: "Username"
                 KeyNavigation.tab: password
@@ -139,20 +134,20 @@ Rectangle {
                 selectedTextColor: "#172838"
                 font.family: "Noto Sans"; font.pixelSize: root.fieldFontSize
                 verticalAlignment: Text.AlignVCenter
-                leftPadding: root.fieldInset; rightPadding: 104
+                leftPadding: root.fieldInset; rightPadding: 112
                 enabled: !root.submitting
                 onAccepted: root.login()
                 Keys.onEscapePressed: clear()
                 KeyNavigation.tab: reveal
                 Accessible.name: "Password"
-                background: Underline {
+                background: FieldSurface {
                     focused: password.activeFocus
                     lineColor: root.loginError ? "#ffb4a6" : root.ink
                 }
                 Button {
                     id: reveal
                     anchors.right: parent.right
-                    anchors.rightMargin: 51
+                    anchors.rightMargin: 60
                     anchors.verticalCenter: parent.verticalCenter
                     width: 42; height: 42
                     enabled: !root.submitting
@@ -169,7 +164,7 @@ Rectangle {
                 id: signIn
                 objectName: "signInButton"
                 anchors.right: password.right
-                anchors.rightMargin: 3
+                anchors.rightMargin: 10
                 anchors.verticalCenter: password.verticalCenter
                 width: 42; height: 42
                 enabled: !root.submitting
@@ -178,9 +173,11 @@ Rectangle {
                 onClicked: root.login()
                 scale: down ? 0.95 : hovered ? 1.035 : 1
                 Behavior on scale { NumberAnimation { duration: 140 } }
-                contentItem: StrokeIcon { glyph: "arrow"; ink: root.ink }
+                contentItem: StrokeIcon { glyph: "arrow"; ink: "#132b40" }
                 padding: 10
-                background: Rectangle { color: signIn.activeFocus || signIn.hovered ? "#25ffffff" : "transparent"; radius: 4 }
+                background: Rectangle { radius: width / 2; color: signIn.activeFocus || signIn.hovered ? "#ffffff" : root.ink
+                    border.width: signIn.activeFocus ? 3 : 0; border.color: "#7ea4ba"
+                }
             }
             ComboBox {
                 id: session
@@ -196,8 +193,8 @@ Rectangle {
                 KeyNavigation.tab: sleepButton.visible ? sleepButton : restartButton.visible ? restartButton : powerButton.visible ? powerButton : username
                 Accessible.name: "Session"
                 contentItem: Text { text: session.displayText; color: root.ink; font.family: "Noto Sans"; font.pixelSize: root.fieldFontSize; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight }
-                indicator: StrokeIcon { x: session.width-width-14; anchors.verticalCenter: parent.verticalCenter; width: 19; height: 19; glyph: "down"; ink: root.ink }
-                background: Underline { focused: session.activeFocus }
+                indicator: StrokeIcon { x: session.width-width-22; anchors.verticalCenter: parent.verticalCenter; width: 19; height: 19; glyph: "down"; ink: root.ink }
+                background: FieldSurface { focused: session.activeFocus }
                 delegate: ItemDelegate {
                     required property var model
                     required property int index
@@ -263,25 +260,26 @@ Rectangle {
         padding: 10
         scale: down ? 0.975 : 1
         Behavior on scale { NumberAnimation { duration: 120 } }
-        contentItem: RowLayout {
-            spacing: 11
-            StrokeIcon { width: 19; height: 19; glyph: control.glyph; ink: root.ink }
-            Text { text: control.text; color: root.ink; font.family: "Noto Sans"; font.pixelSize: 14; verticalAlignment: Text.AlignVCenter }
+        contentItem: Item {
+          Row {
+            anchors.centerIn: parent
+            spacing: 9
+            StrokeIcon { anchors.verticalCenter: parent.verticalCenter; width: 19; height: 19; glyph: control.glyph; ink: root.ink }
+            Text { text: control.text; color: root.ink; font.family: "Noto Sans"; font.pixelSize: 16; verticalAlignment: Text.AlignVCenter }
+          }
         }
-        background: Rectangle { radius: height / 2; color: control.hovered ? "#663c4c58" : "#25102437"; border.width: 1; border.color: control.activeFocus ? root.ink : "#708a8b88"; Behavior on color { ColorAnimation { duration: 160 } } }
+        background: Rectangle { radius: height / 2; color: control.hovered ? "#d13c5367" : "#99102437"; border.width: 1; border.color: control.activeFocus ? root.ink : "#708a8b88"; Behavior on color { ColorAnimation { duration: 160 } } }
     }
     component Underline: Rectangle {
         id: surface
         property bool focused: false
         property color lineColor: root.ink
-        color: focused ? "#77142334" : "#42142334"
-        radius: 6
-        Rectangle {
-            anchors.bottom: parent.bottom
-            width: parent.width
-            height: surface.focused ? 2 : 1
-            color: surface.lineColor
-        }
+        color: focused ? "#ed122b41" : "#c4193449"
+        border.color: focused ? lineColor : "#60d9e3e4"
+        border.width: focused ? 2 : 1
+        Behavior on color { ColorAnimation { duration: 115 } }
+        Behavior on border.color { ColorAnimation { duration: 115 } }
+        radius: 18
     }
     component StrokeIcon: Canvas {
         property string glyph
